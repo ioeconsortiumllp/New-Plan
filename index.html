@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IOE CONSORTIUM LLP — 6-Pillar Master System</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --navy: #0f2544;
+      --gold: #c59b27;
+      --c1: #1d4ed8;
+      --c2: #d97706;
+      --c3: #15803d;
+      --c4: #6d28d9;
+      --c5: #dc2626;
+      --c6: #0d9488;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: #1e293b;
+      line-height: 1.65;
+      padding-bottom: 50px;
+    }
+
+    /* Header */
+    header {
+      background: #ffffff;
+      border-bottom: 2px solid #e2e8f0;
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .header-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-box {
+      width: 42px;
+      height: 42px;
+      background: var(--navy);
+      color: #fff;
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .brand h1 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1.5px solid var(--navy);
+      background: #fff;
+      color: var(--navy);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn.dark {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 22px auto;
+      padding: 0 16px;
+    }
+
+    /* Master Card */
+    .master-card {
+      background: linear-gradient(135deg, #0f2544, #1e3a8a);
+      color: #fff;
+      border-radius: 18px;
+      padding: 24px;
+      border: 2px solid var(--gold);
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px rgba(15, 37, 68, 0.15);
+    }
+
+    .master-card h2 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .master-card p {
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+
+    /* Tree Line */
+    .tree {
+      position: relative;
+      padding-left: 26px;
+    }
+
+    .tree::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 0;
+      bottom: 20px;
+      width: 3px;
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+
+    /* Native Details Accordion */
+    details.pillar {
+      position: relative;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    }
+
+    details.pillar::before {
+      content: '';
+      position: absolute;
+      left: -16px;
+      top: 34px;
+      width: 16px;
+      height: 3px;
+      background: currentColor;
+    }
+
+    details.pillar::after {
+      content: '';
+      position: absolute;
+      left: -21px;
+      top: 29px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: currentColor;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px currentColor;
+    }
+
+    summary.pillar-head {
+      list-style: none;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    summary.pillar-head::-webkit-details-marker {
+      display: none;
+    }
+
+    .head-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 3px solid currentColor;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      flex-shrink: 0;
+      background: #fff;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 20px;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .head-title h3 {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .head-title p {
+      font-size: 13px;
+      color: #475569;
+    }
+
+    .arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: bold;
+      flex-shrink: 0;
+      transition: transform 0.25s;
+    }
+
+    details[open] .arrow {
+      transform: rotate(180deg);
+      background: var(--navy);
+      color: #fff;
+    }
+
+    /* Expanded Body */
+    .pillar-body {
+      padding: 16px 20px 22px 20px;
+      border-top: 1px solid #e2e8f0;
+      color: #1e293b;
+    }
+
+    .note-box {
+      background: #f8fafc;
+      border-left: 4px solid currentColor;
+      padding: 12px 15px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .card h4 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: #475569;
+    }
+
+    /* 50 Institutions Box */
+    .dir-section {
+      margin-top: 20px;
+      background: #f1f5f9;
+      padding: 16px;
+      border-radius: 12px;
+    }
+
+    .dir-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .search-bar {
+      padding: 8px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 300px;
+      font-size: 13.5px;
+    }
+
+    .inst-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+      max-height: 340px;
+      overflow-y: auto;
+    }
+
+    .inst-item {
+      background: #fff;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 12.5px;
+    }
+
+    .inst-item strong {
+      display: block;
+      color: var(--navy);
+      font-size: 13.5px;
+    }
+
+    .course-pill {
+      display: inline-block;
+      margin-top: 4px;
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo-box">IOE</div>
+        <div>
+          <h1>IOE CONSORTIUM LLP</h1>
+          <p>6-Pillar Master System Architecture</p>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn" onclick="openAll(true)">എല്ലാം തുറക്കുക</button>
+        <button class="btn dark" onclick="openAll(false)">ചുരുക്കുക</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <div class="master-card">
+      <h2>🏛️ IOE CONSORTIUM LLP — Integrated System</h2>
+      <p>വിദ്യാഭ്യാസം, തൊഴിൽ പരിശീലനം, പ്രതിമാസ ടാലന്റ് പരീക്ഷകൾ, B2B ഹോൾസെയിൽ-റീട്ടെയിൽ മാർക്കറ്റ്, പുതിയ ഇൻസ്റ്റിറ്റ്യൂട്ട് സ്റ്റാർട്ടപ്പ്, ഡിജിറ്റൽ സർവീസുകൾ എന്നിവ ഒരൊറ്റ കുടക്കീഴിൽ ഏകോപിപ്പിക്കുന്ന സംവിധാനം. താഴെ കാണുന്ന ഓരോ കാറ്റഗറിയിലും ക്ലിക്ക് ചെയ്ത് വിവരങ്ങൾ തുറക്കാം.</p>
+    </div>
+
+    <div class="tree">
+
+      <!-- CATEGORY 1 -->
+      <details class="pillar" style="color: var(--c1);" open>
+        <summary class="pillar-head">
+          <div class="head-left">
+            <div class="icon-circle">🏫</div>
+            <div class="head-title">
+              <span class="badge" style="background: var(--c1);">Category 1</span>
+              <h3>9 സ്പെഷ്യലൈസ്ഡ് അക്കാദമികളും 50 സ്ഥാപനങ്ങളും</h3>
+              <p>നേരിട്ട് നടത്തുന്ന 9 പ്രധാന അക്കാദമികൾ, കീഴിലുള്ള 50 സ്ഥാപനങ്ങൾ & കോഴ്സുകൾ</p>
+            </div>
+          </div>
+          <div class="arrow">▼</div>
+        </summary>
+
+        <div class="pillar-body">
+          <div class="note-box">
+            <strong>വിവരണം:</strong> IOE CONSORTIUM LLP നേരിട്ട് നിയന്ത്രിക്കുന്ന 9 സ്പെഷ്യലൈസേഷൻ അക്കാദമികൾക്ക് കീഴിലായി 50 ഉപ-സ്ഥാപനങ്ങളെയും (Study Centers & Schools) അവയിലെ കോഴ്സുകളെയും ഏകോപിപ്പിക്കുന്ന പ്രധാന അക്കാദമിക് വിഭാഗമാണിത്.
+          </div>
+
+          <div class="cards-grid">
+            <div class="card"><h4>1. AI & Future Tech Academy</h4><p>ആർട്ടിഫിഷ്യൽ ഇന്റലിജൻസ്, പ്രോംപ്റ്റ് എഞ്ചിനീയറിംഗ്, ഓട്ടോമേഷൻ.</p></div>
+            <div class="card"><h4>2. Data Science & Analytics</h4><p>ഡാറ്റ അനലിറ്റിക്സ്, പൈത്തൺ, പവർ BI കോഴ്സുകൾ.</p></div>
+            <div class="card"><h4>3. Cloud & Infrastructure</h4><p>ക്ലൗഡ് കമ്പ്യൂട്ടിംഗ്, നെറ്റ്‌വർക്കിംഗ്, സെർവർ മാനേജ്‌മെന്റ്.</p></div>
+            <div class="card"><h4>4. Cyber Defense & Security</h4><p>സൈബർ സുരക്ഷ, എത്തിക്കൽ ഹാക്കിംഗ്, ഡാറ്റ പ്രൊട്ടക്ഷൻ.</p></div>
+            <div class="card"><h4>5. Software & App Coding</h4><p>വെബ് ഡെവലപ്മെന്റ്, ഫ്ലട്ടർ മൊബൈൽ ആപ്പ്, DCA, പ്രോഗ്രാമിംഗ്.</p></div>
+            <div class="card"><h4>6. Management & Hospital Admin</h4><p>ഡിപ്ലോമ ഇൻ ഹോസ്പിറ്റൽ അഡ്മിനിസ്ട്രേഷൻ, HR മാനേജ്‌മെന്റ്.</p></div>
+            <div class="card"><h4>7. Design, Media & Animation</h4><p>ഗ്രാഫിക് ഡിസൈനിംഗ്, വീഡിയോ എഡിറ്റിംഗ്, 3D അനിമേഷൻ.</p></div>
+            <div class="card"><h4>8. Growth & Digital Commerce</h4><p>ഡിജിറ്റൽ മാർക്കറ്റിംഗ്, ഇ-കൊമേഴ്‌സ് ബിസിനസ് മാനേജ്‌മെന്റ്.</p></div>
+            <div class="card"><h4>9. Finance & Corporate Studies</h4><p>അക്കൗണ്ടിംഗ്, ടാലി, GST, ഫിനാൻഷ്യൽ മാനേജ്‌മെന്റ്.</p></div>
+          </div>
+
+          <div class="dir-section">
+            <div class="dir-top">
+              <h4 style="color: var(--navy); font-size: 15px;">📋 കീഴിലുള്ള 50 സ്ഥാപനങ്ങളും കോഴ്സുകളും</h4>
+              <input type="text" class="search-bar" placeholder="സ്ഥാപനമോ കോഴ്സോ തിരയുക..." oninput="filterList(this.value)" />
+            </div>
+            <div class="inst-grid" id="inst-grid">
+              <!-- Static fallback items in case JS is disabled -->
+              <div class="inst-item"><strong>1. Olive English School, Cherumukku</strong><span>General & Montessori Academy</span><br><span class="course-pill">LKG, UKG, Classes 1–4, MTTC</span></div>
+              <div class="inst-item"><strong>2. Al Emaan English School, Cherumukku</strong><span>Foundation Academy</span><br><span class="course-pill">Pre-Primary & Primary</span></div>
+              <div class="inst-item"><strong>3. Zain Academy, Feroke</strong><span>Management & Hospital Admin</span><br><span class="course-pill">Diploma in Hospital Admin</span></div>
+              <div class="inst-item"><strong>4. IOE Digital Hub IT Center, Kozhikode</strong><span>Software & Coding Academy</span><br><span class="course-pill">DCA, Web, Flutter, Python</span></div>
+              <div class="inst-item"><strong>5. IOE Zonal Center, Kunnamangalam</strong><span>AI & Future Tech Academy</span><br><span class="course-pill">AI Tools, Digital Marketing</span></div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- CATEGORY 2 -->
+      <details class="pillar" style="color: var(--c2);">
+        <summary class="pillar-head">
+          <div class="head-left">
+            <div class="icon-circle">🛠️</div>
+            <div class="head-title">
+              <span class="badge" style="background: var(--c2);">Category 2</span>
+              <h3>Product Making & Vocational Crafts</h3>
+              <p>കൈത്തൊഴിൽ പരിശീലനം, ചെറുകിട ഉൽപ്പന്ന നിർമ്മാണം & ഹാൻഡിക്രാഫ്റ്റ്</p>
+            </div>
+          </div>
+          <div class="arrow">▼</div>
+        </summary>
+
+        <div class="pillar-body">
+          <div class="note-box">
+            <strong>വിവരണം:</strong> സ്വയംതൊഴിലും ചെറുകിട സംരംഭകത്വവും (MSME) ലക്ഷ്യമിട്ട് പ്രായോഗിക ഉൽപ്പന്ന നിർമ്മാണ പരിശീലനം നൽകുന്ന വിഭാഗം. നിർമ്മിക്കുന്ന ഉൽപ്പന്നങ്ങൾ കാറ്റഗറി 4 വഴി വിപണനം ചെയ്യാനും സാധിക്കും.
+          </div>
+          <div class="cards-grid">
+            <div class="card"><h4>💍 ആഭരണ നിർമ്മാണം (Jewellery Making)</h4><p>ഫാഷൻ ജ്വല്ലറി, ടെറാക്കോട്ട, ബ്രൈഡൽ ആഭരണങ്ങൾ, ഹാൻഡ്‌മെയ്ഡ് ആക്സസറികൾ.</p></div>
+            <div class="card"><h4>👜 ബാഗ് & കുട നിർമ്മാണം (Bag & Umbrella)</h4><p>തുണി സഞ്ചികൾ, ജ്യൂട്ട് ബാഗുകൾ, സ്കൂൾ ബാഗുകൾ, ഫോൾഡിംഗ് കുടകളുടെ നിർമ്മാണം.</p></div>
+            <div class="card"><h4>🖊️ പേന & ബുക്ക് നിർമ്മാണം (Pen & Book)</h4><p>പരിസ്ഥിതി സൗഹൃദ പേനകൾ, നോട്ട്ബുക്ക് ബൈൻഡിംഗ്, പേപ്പർ സ്റ്റേഷനറി ഉൽപ്പന്നങ്ങൾ.</p></div>
+            <div class="card"><h4>🧼 സോപ്പ് & ക്ലീനിംഗ് ഉൽപ്പന്നങ്ങൾ</h4><p>ഹെർബൽ സോപ്പുകൾ, ലിക്വിഡ് ഡിറ്റർജന്റ്, ഹാൻഡ്‌വാഷ്, ഫ്ലോർ ക്ലീനർ നിർമ്മാണം.</p></div>
+            <div class="card"><h4>🎨 ഹാൻഡിക്രാഫ്റ്റ് & ഗിഫ്റ്റ് ഐറ്റംസ്</h4><p>അലങ്കാര വസ്തുക്കൾ, കരകൗശല ഉൽപ്പന്നങ്ങൾ, പാക്കേജിംഗ് മെറ്റീരിയലുകൾ.</p></div>
+          </div>
+        </div>
+      </details>
+
+      <!-- CATEGORY 3 -->
+      <details class="pillar" style="color: var(--c3);">
+        <summary class="pillar-head">
+          <div class="head-left">
+            <div class="icon-circle">🏆</div>
+            <div class="head-title">
+              <span class="badge" style="background: var(--c3);">Category 3</span>
+              <h3>Monthly Talent Exam & Scholarships</h3>
+              <p>പ്രതിമാസ ടാലന്റ് പരീക്ഷകൾ, സമ്മാനങ്ങൾ, സ്കോളർഷിപ്പ് & കോഴ്സ് അവസരങ്ങൾ</p>
+            </div>
+          </div>
+          <div class="arrow">▼</div>
+        </summary>
+
+        <div class="pillar-body">
+          <div class="note-box">
+            <strong>വിവരണം:</strong> വിദ്യാർത്ഥികളുടെ കഴിവുകൾ കണ്ടെത്താനും പ്രോത്സാഹിപ്പിക്കാനും എല്ലാ മാസവും കൃത്യമായി നടത്തുന്ന ടാലന്റ് എക്സാം സംവിധാനം. വിജയികൾക്ക് സമ്മാനങ്ങൾക്കൊപ്പം IOE കോഴ്സുകൾ പഠിക്കാനുള്ള അവസരവും ലഭിക്കുന്നു.
+          </div>
+          <div class="cards-grid">
+            <div class="card"><h4>📅 പ്രതിമാസ ടാലന്റ് പരീക്ഷകൾ</h4><p>എല്ലാ മാസവും LKG മുതൽ ഹയർ സെക്കൻഡറി, കോളേജ് വിദ്യാർത്ഥികൾക്കായി ഓൺലൈൻ/ഓഫ്‌ലൈൻ പരീക്ഷകൾ.</p></div>
+            <div class="card"><h4>🏅 സ്കോളർഷിപ്പും ക്യാഷ് പ്രൈസും</h4><p>മികച്ച വിജയം നേടുന്നവർക്ക് ക്യാഷ് അവാർഡുകൾ, മെഡലുകൾ, മെറിറ്റ് സർട്ടിഫിക്കറ്റുകൾ.</p></div>
+            <div class="card"><h4>🎓 കോഴ്സ് ഓഫറുകൾ & പഠന അവസരം</h4><p>പരീക്ഷയിൽ പങ്കെടുക്കുന്ന വിദ്യാർത്ഥികൾക്ക് IOE-യുടെ മറ്റ് സ്കിൽ കോഴ്സുകൾ സൗജന്യമായോ സ്കോളർഷിപ്പ് ഇളവുകളോടെയോ പഠിക്കാം.</p></div>
+          </div>
+        </div>
+      </details>
+
+      <!-- CATEGORY 4 -->
+      <details class="pillar" style="color: var(--c4);">
+        <summary class="pillar-head">
+          <div class="head-left">
+            <div class="icon-circle">🛒</div>
+            <div class="head-title">
+              <span class="badge" style="background: var(--c4);">Category 4</span>
+              <h3>Wholesale & Retail B2B Market Hub</h3>
+              <p>ഹോൾസെയിൽ സപ്ലൈ, പുതിയ കട/ഭക്ഷണശാല സ്റ്റാർട്ടപ്പ് & ഓൺലൈൻ ബിസിനസ് സപ്പോർട്ട്</p>
+            </div>
+          </div>
+          <div class="arrow">▼</div>
+        </summary>
+
+        <div class="pillar-body">
+          <div class="note-box">
+            <strong>വിവരണം:</strong> സംരംഭകർക്കും വ്യാപാരികൾക്കും സാധനങ്ങൾ നേരിട്ടും ഹോൾസെയിലായും വാങ്ങുന്നതിനും, പുതിയ ബിസിനസ്സുകൾ ആരംഭിക്കുന്നതിനുമുള്ള സമ്പൂർണ്ണ കൊമേഴ്‌സ് & സപ്ലൈ ശൃംഖല.
+          </div>
+          <div class="cards-grid">
+            <div class="card"><h4>📦 നിലവിലുള്ള സ്ഥാപനങ്ങൾക്ക് B2B സപ്ലൈ</h4><p>കടകൾക്കും ജനറൽ സ്റ്റോറുകൾക്കും ആവശ്യമായ എല്ലാ ഉൽപ്പന്നങ്ങളും പ്രധാന മാർക്കറ്റുകളിൽ നിന്ന് ഹോൾസെയിൽ നിരക്കിൽ എത്തിച്ചു നൽകുന്നു.</p></div>
+            <div class="card"><h4>🏪 പുതിയ കട & ഭക്ഷണശാല (Food Venture)</h4><p>സ്വന്തമായി ഒരു കടയോ, സൂപ്പർമാർക്കറ്റോ, ഭക്ഷണശാലയോ തുടങ്ങാൻ ആഗ്രഹിക്കുന്നവർക്ക് ആവശ്യമായ ഉൽപ്പന്നങ്ങളും സജ്ജീകരണ സഹായവും.</p></div>
+            <div class="card"><h4>🌐 ഓൺലൈൻ മാർക്കറ്റ് സ്റ്റാർട്ടപ്പ് സപ്പോർട്ട്</h4><p>ഓൺലൈൻ ബിസിനസ് തുടങ്ങുന്നവർക്കും നിലവിൽ ചെയ്യുന്നവർക്കും പ്രോഡക്റ്റ് സോഴ്സിംഗ്, കാറ്റലോഗ്, ഡെലിവറി പിന്തുണ.</p></div>
+            <div class="card"><h4>🛍️ ഡയറക്ട് & ഹോൾസെയിൽ പർച്ചേസിംഗ്</h4><p>ഉപഭോക്താക്കൾക്ക് നേരിട്ടും വ്യാപാരികൾക്ക് ഹോൾസെയിൽ നിരക്കിലും സാധനങ്ങൾ വാങ്ങാനുള്ള ഡിജിറ്റൽ സംവിധാനം.</p></div>
+          </div>
+        </div>
+      </details>
+
+      <!-- CATEGORY 5 -->
+      <details class="pillar" style="color: var(--c5);">
+        <summary class="pillar-head">
+          <div class="head-left">
+            <div class="icon-circle">🚀</div>
+            <div class="head-title">
+              <span class="badge" style="background: var(--c5);">Category 5</span>
+              <h3>Skill Institute Start-up & Affiliation</h3>
+              <p>സ്വന്തമായി സ്കിൽ ഇൻസ്റ്റിറ്റ്യൂട്ട് തുടങ്ങുന്നതിനുള്ള സമ്പൂർണ്ണ സഹായവും അക്കാദമിക് പിന്തുണയും</p>
+            </div>
+          </div>
+          <div class="arrow">▼</div>
+        </summary>
+
+        <div class="pillar-body">
+          <div class="note-box">
+            <strong>വിവരണം:</strong> സ്കിൽ ഡെവലപ്മെന്റ് മേഖലയിൽ സ്വന്തമായി ഒരു സ്ഥാപനം ആരംഭിക്കാൻ ആഗ്രഹിക്കുന്ന സംരംഭകർക്ക് രണ്ട് രീതിയിലുള്ള ബിസിനസ് പങ്കാളിത്തം നൽകുന്നു.
+          </div>
+          <div class="cards-grid">
+            <div class="card"><h4>🏢 1. പൂർണ്ണ സഹായത്തോടെയുള്ള സ്റ്റാർട്ടപ്പ് (Turnkey Setup)</h4><p>സ്ഥാപനം തുടങ്ങുന്നത് മുതൽ ബ്രാൻഡിംഗ്, അഡ്മിഷൻ, മാർക്കറ്റിംഗ്, മാനേജ്‌മെന്റ്, ERP സോഫ്റ്റ്‌വെയർ, അധ്യാപക പരിശീലനം എന്നിവയിലെല്ലാം IOE-യുടെ പൂർണ്ണ പിന്തുണ.</p></div>
+            <div class="card"><h4>📜 2. അക്കാദമിക് & സർട്ടിഫിക്കേഷൻ സപ്പോർട്ട്</h4><p>സ്വന്തമായി സ്ഥാപനം നടത്തുന്നവർക്ക് സിലബസ്, സ്റ്റഡി മെറ്റീരിയലുകൾ, ഓൺലൈൻ/ഓഫ്‌ലൈൻ പരീക്ഷാ നടത്തിപ്പ്, QR-വെരിഫൈഡ് സർട്ടിഫിക്കേഷൻ എന്നിവ നൽകുന്നു.</p></div>
+          </div>
+        </div>
+      </details>
+
+      <!-- CATEGORY 6 -->
+      <details class="pillar" style="color: var(--c6);">
+        <summary class="pillar-head">
+          <div class="head-left">
+            <div class="icon-circle">💻</div>
+            <div class="head-title">
+              <span class="badge" style="background: var(--c6);">Category 6</span>
+              <h3>General Education, Digital Services & Learn-and-Earn</h3>
+              <p>ഡിജിറ്റൽ മാർക്കറ്റിംഗ്, കാറ്റലോഗ്, വെബ്/ആപ്പ് ഡെവലപ്മെന്റ് & പഠനത്തോടൊപ്പം വരുമാനം</p>
+            </div>
+          </div>
+          <div class="arrow">▼</div>
+        </summary>
+
+        <div class="pillar-body">
+          <div class="note-box">
+            <strong>വിവരണം:</strong> സ്ഥാപനങ്ങൾക്കും ബിസിനസ്സുകൾക്കും ആവശ്യമായ എല്ലാ ഡിജിറ്റൽ/ടെക്നിക്കൽ സേവനങ്ങളും ചെയ്തു നൽകുന്ന സർവീസ് വിഭാഗം. ഇതിലൂടെ പഠിക്കുന്ന വിദ്യാർത്ഥികൾക്ക് യഥാർത്ഥ പ്രോജക്റ്റുകളിൽ പങ്കെടുത്ത് <strong>പഠനത്തോടൊപ്പം വരുമാനം (Learn & Earn)</strong> നേടാം.
+          </div>
+          <div class="cards-grid">
+            <div class="card"><h4>📢 ഡിജിറ്റൽ മാർക്കറ്റിംഗ് സർവീസ്</h4><p>സ്ഥാപനങ്ങൾക്കും ബിസിനസ്സുകൾക്കും വേണ്ടി സോഷ്യൽ മീഡിയ മാർക്കറ്റിംഗ്, പരസ്യ ക്യാമ്പെയ്‌നുകൾ, ബ്രാൻഡ് പ്രൊമോഷൻ.</p></div>
+            <div class="card"><h4>📖 കാറ്റലോഗ് & ഗ്രാഫിക് ഡെവലപ്മെന്റ്</h4><p>B2B/റീട്ടെയിൽ പ്രോഡക്റ്റ് കാറ്റലോഗുകൾ, ഡിജിറ്റൽ വിസിറ്റിംഗ് കാർഡുകൾ, ബ്രോഷറുകൾ, ലോഗോ ഡിസൈനിംഗ്.</p></div>
+            <div class="card"><h4>📱 വെബ്സൈറ്റ് & ആപ്പ് ഡെവലപ്മെന്റ്</h4><p>ബിസിനസ്സുകൾക്കും സ്കൂളുകൾക്കും ആവശ്യമായ വെബ്സൈറ്റുകൾ, ഇ-കൊമേഴ്‌സ് സ്റ്റോറുകൾ, മൊബൈൽ ആപ്ലിക്കേഷനുകൾ.</p></div>
+            <div class="card"><h4>💡 പഠനത്തോടൊപ്പം ചെയ്യാം (Learn & Earn Hub)</h4><p>പഠിക്കുന്ന വിദ്യാർത്ഥികൾക്ക് യഥാർത്ഥ ക്ലയന്റ് പ്രോജക്റ്റുകളിൽ പ്രവർത്തിക്കാനും, പ്രായോഗിക പരിചയത്തോടൊപ്പം വരുമാനം നേടാനുമുള്ള പ്രത്യേക അവസരം.</p></div>
+          </div>
+        </div>
+      </details>
+
+    </div>
+  </div>
+
+  <script>
+    // 50 Institutions Data
+    const inst
